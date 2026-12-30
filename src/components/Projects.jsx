@@ -24,11 +24,21 @@ function MockupDevice({ type, children }) {
   )
 }
 
-function ProjectCard({ project, t, lang, onOpenVideo }) {
+function buildSlides(project) {
+  const slides = []
+  if (project.video) slides.push({ type: 'video', ...project.video })
+  for (const src of project.screenshots || []) slides.push({ type: 'image', src })
+  if (!slides.length && project.screenshot) slides.push({ type: 'image', src: project.screenshot })
+  return slides
+}
+
+function ProjectCard({ project, t, lang, onOpenMedia }) {
   const ref = useRef(null)
   const content = project[lang] || project.ru
   const mockupType = project.screenshotType || 'laptop'
-  const hasScreenshot = project.screenshot
+  const slides = buildSlides(project)
+  const [slideIndex, setSlideIndex] = useState(0)
+  const slide = slides[slideIndex]
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -39,44 +49,83 @@ function ProjectCard({ project, t, lang, onOpenVideo }) {
     return () => observer.disconnect()
   }, [])
 
+  const go = (delta) => {
+    setSlideIndex((i) => (i + delta + slides.length) % slides.length)
+  }
+
+  const openSlide = () => {
+    if (!slide) return
+    onOpenMedia({ ...slide, title: content.title })
+  }
+
   return (
     <div ref={ref} className={`fade-in ${styles.card}`}>
       <div className={styles.card_visual}>
         <MockupDevice type={mockupType}>
-          {project.video ? (
-            <button
-              type="button"
-              className={styles.video_thumb}
-              onClick={() => onOpenVideo(project)}
-              aria-label={`${content.title} video demo`}
-            >
-              <video
-                src={project.video.loop}
-                poster={project.video.poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                className={styles.screenshot_img}
-              />
-            </button>
-          ) : hasScreenshot ? (
-            <a
-              href={project.screenshot}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.screenshot_link}
-              aria-label={`${content.title} screenshot`}
-            >
-              <img
-                src={project.screenshot}
-                alt={content.title}
-                loading="lazy"
-                decoding="async"
-                className={styles.screenshot_img}
-              />
-            </a>
+          {slide ? (
+            <div className={styles.gallery}>
+              <div
+                className={styles.gallery_slide}
+                onClick={openSlide}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSlide() } }}
+                role="button"
+                tabIndex={0}
+                aria-label={`${content.title} — ${slide.type === 'video' ? 'video demo' : 'screenshot'}`}
+              >
+                {slide.type === 'video' ? (
+                  <video
+                    key={slide.loop}
+                    src={slide.loop}
+                    poster={slide.poster}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className={styles.gallery_media}
+                  />
+                ) : (
+                  <img
+                    src={slide.src}
+                    alt={`${content.title} — ${slideIndex + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    className={styles.gallery_media}
+                  />
+                )}
+              </div>
+              {slides.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className={`${styles.gallery_nav} ${styles.gallery_prev}`}
+                    onClick={(e) => { e.stopPropagation(); go(-1) }}
+                    aria-label="Previous"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.gallery_nav} ${styles.gallery_next}`}
+                    onClick={(e) => { e.stopPropagation(); go(1) }}
+                    aria-label="Next"
+                  >
+                    ›
+                  </button>
+                  <div className={styles.gallery_dots}>
+                    {slides.map((_, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        className={`${styles.gallery_dot} ${i === slideIndex ? styles.gallery_dot_active : ''}`}
+                        onClick={(e) => { e.stopPropagation(); setSlideIndex(i) }}
+                        aria-label={`${i + 1} / ${slides.length}`}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
           ) : (
             <div className={styles.mockup_content} style={{ '--mockup-color': project.color }}>
               <div className={styles.mockup_header}>
@@ -180,20 +229,20 @@ function ProjectCard({ project, t, lang, onOpenVideo }) {
 
 export default function Projects({ t, lang }) {
   const [filter, setFilter] = useState('all')
-  const [activeVideo, setActiveVideo] = useState(null)
+  const [activeMedia, setActiveMedia] = useState(null)
   const filters = ['all', 'mobile', 'web', 'bot']
   const visible = filter === 'all' ? projects : projects.filter(p => p.type === filter)
 
   useEffect(() => {
-    if (!activeVideo) return
-    const onKey = (e) => { if (e.key === 'Escape') setActiveVideo(null) }
+    if (!activeMedia) return
+    const onKey = (e) => { if (e.key === 'Escape') setActiveMedia(null) }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [activeVideo])
+  }, [activeMedia])
 
   return (
     <section id="projects" className="section">
@@ -216,35 +265,42 @@ export default function Projects({ t, lang }) {
             project={project}
             t={t}
             lang={lang}
-            onOpenVideo={setActiveVideo}
+            onOpenMedia={setActiveMedia}
           />
         ))}
       </div>
-      {activeVideo && (
+      {activeMedia && (
         <div
           className={styles.video_modal}
-          onClick={() => setActiveVideo(null)}
+          onClick={() => setActiveMedia(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={`${(activeVideo[lang] || activeVideo.ru).title} video`}
+          aria-label={activeMedia.title}
         >
-          <div className={styles.video_dialog} onClick={(e) => e.stopPropagation()}>
+          <div
+            className={activeMedia.type === 'video' ? styles.video_dialog : styles.image_dialog}
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               type="button"
               className={styles.video_close}
-              onClick={() => setActiveVideo(null)}
+              onClick={() => setActiveMedia(null)}
               aria-label="Close"
             >
               ×
             </button>
-            <video
-              src={activeVideo.video.full}
-              poster={activeVideo.video.poster}
-              controls
-              autoPlay
-              playsInline
-              className={styles.video_full}
-            />
+            {activeMedia.type === 'video' ? (
+              <video
+                src={activeMedia.full}
+                poster={activeMedia.poster}
+                controls
+                autoPlay
+                playsInline
+                className={styles.video_full}
+              />
+            ) : (
+              <img src={activeMedia.src} alt={activeMedia.title} className={styles.image_full} />
+            )}
           </div>
         </div>
       )}

@@ -6,7 +6,10 @@ export const projects = [
     type: 'mobile',
     screenshotType: 'phone',
     screenshot: '/screenshots/duda/duda-poster.webp',
-    screenshots: [],
+    screenshots: [
+      '/screenshots/duda/duda-shot-1.webp',
+      '/screenshots/duda/duda-shot-2.webp',
+    ],
     video: {
       loop: '/screenshots/duda/duda-loop.mp4',
       full: '/screenshots/duda/duda-demo.mp4',
@@ -51,6 +54,11 @@ export const projects = [
     type: 'web',
     screenshotType: 'laptop',
     screenshot: '/screenshots/finance/finance1.webp',
+    screenshots: [
+      '/screenshots/finance/finance1.webp',
+      '/screenshots/finance/finance2.webp',
+      '/screenshots/finance/finance3.webp',
+    ],
     color: '#06b6d4',
     demo: 'https://344988.snk.wtf/finance-pwa/',
     stack: ['Node.js', 'Express', 'PostgreSQL', 'Docker', 'Gemini AI', 'JWT'],
@@ -90,6 +98,10 @@ export const projects = [
     type: 'bot',
     screenshotType: 'phone',
     screenshot: '/screenshots/toplivo/toplivo-ykt-mobile.webp',
+    screenshots: [
+      '/screenshots/toplivo/toplivo-shot-1.webp',
+      '/screenshots/toplivo/toplivo-shot-2.webp',
+    ],
     video: {
       loop: '/screenshots/toplivo/toplivo-loop.mp4',
       full: '/screenshots/toplivo/toplivo-demo.mp4',
@@ -134,6 +146,10 @@ export const projects = [
     type: 'bot',
     screenshotType: 'phone',
     screenshot: '/screenshots/yaenergo/yaenergo-mobile.webp',
+    screenshots: [
+      '/screenshots/yaenergo/yaenergo-mobile.webp',
+      '/screenshots/yaenergo/yaenergo-bot.webp',
+    ],
     color: '#f472b6',
     demo: 'https://t.me/yaenergo_notify_bot',
     stack: ['Python', 'Telegram Bot API', 'BeautifulSoup', 'Streamlit', 'SQLite'],
