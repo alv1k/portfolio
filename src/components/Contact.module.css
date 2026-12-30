@@ -22,6 +22,37 @@
   gap: 14px;
 }
 
+.formats {
+  margin-bottom: 24px;
+}
+
+.formats_title {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.formats_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.format_chip {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: rgba(124, 58, 237, 0.1);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
 .tg_btn {
   display: flex;
   align-items: center;

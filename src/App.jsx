@@ -22,7 +22,7 @@ export default function App() {
       <Navbar t={t} lang={lang} setLang={setLang} />
       <Hero t={t} />
       <About t={t} />
-      <Projects t={t} />
+      <Projects t={t} lang={lang} />
       <Skills t={t} />
       <Contact t={t} lang={lang} />
       <Footer t={t} />

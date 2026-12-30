@@ -24,6 +24,15 @@ export default function Contact({ t, lang }) {
         <p className={styles.subtitle}>{t.contact.subtitle}</p>
 
         <div className={styles.content}>
+          <div className={styles.formats}>
+            <p className={styles.formats_title}>{t.contact.formats_title}</p>
+            <div className={styles.formats_list}>
+              {t.contact.formats.map(f => (
+                <span key={f} className={styles.format_chip}>{f}</span>
+              ))}
+            </div>
+          </div>
+
           <div className={styles.links}>
             <a
               href={TELEGRAM_LINK}

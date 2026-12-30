@@ -1,10 +1,10 @@
 .hero {
   position: relative;
-  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  padding: 96px 0 48px;
 }
 
 .canvas {
@@ -31,7 +31,7 @@
 }
 
 .name {
-  font-size: 4rem;
+  font-size: 2.6rem;
   font-weight: 800;
   background: var(--gradient);
   -webkit-background-clip: text;
@@ -42,7 +42,7 @@
 }
 
 .role {
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   color: var(--text-primary);
   font-weight: 600;
   margin-bottom: 8px;
@@ -52,7 +52,7 @@
   font-size: 1rem;
   color: var(--accent-2);
   font-weight: 500;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .buttons {
@@ -97,11 +97,7 @@
 }
 
 .scroll_hint {
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
+  display: none;
 }
 
 .scroll_arrow {
@@ -120,7 +116,7 @@
 
 @media (max-width: 768px) {
   .name {
-    font-size: 2.5rem;
+    font-size: 2rem;
   }
   .role {
     font-size: 1.1rem;
