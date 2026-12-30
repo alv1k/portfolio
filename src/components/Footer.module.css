@@ -50,6 +50,11 @@
   color: var(--text-muted);
 }
 
+.bottom .note {
+  font-size: 0.75rem;
+  margin-top: 6px;
+}
+
 @media (max-width: 768px) {
   .top {
     flex-direction: column;

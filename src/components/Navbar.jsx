@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import styles from './Navbar.module.css'
 
-export default function Navbar({ t, lang, setLang }) {
+export default function Navbar({ t, lang }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
@@ -10,7 +10,7 @@ export default function Navbar({ t, lang, setLang }) {
     const onScroll = () => {
       setScrolled(window.scrollY > 50)
 
-      const sections = ['hero', 'about', 'projects', 'skills', 'contact']
+      const sections = ['hero', 'about', 'services', 'process', 'projects', 'skills', 'faq', 'contact']
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i])
         if (el && el.getBoundingClientRect().top <= 150) {
@@ -25,42 +25,55 @@ export default function Navbar({ t, lang, setLang }) {
 
   const navItems = [
     { id: 'about', label: t.nav.about },
+    { id: 'services', label: t.nav.services },
     { id: 'projects', label: t.nav.projects },
     { id: 'skills', label: t.nav.skills },
     { id: 'contact', label: t.nav.contact },
   ]
 
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    setMobileOpen(false)
-  }
-
-  const toggleLang = () => setLang(lang === 'ru' ? 'en' : 'ru')
+  const langHref = lang === 'ru' ? '/en/' : '/'
 
   return (
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.container}>
-        <button className={styles.logo} onClick={() => scrollTo('hero')}>
+        <a
+          href="#hero"
+          className={styles.logo}
+          onClick={() => setMobileOpen(false)}
+          aria-label="alena.dev"
+        >
           <span className={styles.logo_icon}>/</span>
           <span className={styles.logo_text}>alena.dev</span>
-        </button>
+        </a>
 
         <div className={`${styles.links} ${mobileOpen ? styles.open : ''}`}>
           {navItems.map((item) => (
-            <button
+            <a
               key={item.id}
+              href={`#${item.id}`}
               className={`${styles.link} ${activeSection === item.id ? styles.active : ''}`}
-              onClick={() => scrollTo(item.id)}
+              onClick={() => setMobileOpen(false)}
             >
               {item.label}
-            </button>
+            </a>
           ))}
-          <button className={styles.lang_btn} onClick={toggleLang}>
+          <a
+            href={langHref}
+            className={styles.lang_btn}
+            hrefLang={lang === 'ru' ? 'en' : 'ru'}
+            lang={lang === 'ru' ? 'en' : 'ru'}
+            onClick={() => setMobileOpen(false)}
+          >
             {lang === 'ru' ? '🇷🇺 RU' : '🇬🇧 EN'}
-          </button>
+          </a>
         </div>
 
-        <button className={styles.burger} onClick={() => setMobileOpen(!mobileOpen)}>
+        <button
+          className={styles.burger}
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Menu"
+          aria-expanded={mobileOpen}
+        >
           <span className={`${styles.burger_line} ${mobileOpen ? styles.open : ''}`} />
           <span className={`${styles.burger_line} ${mobileOpen ? styles.open : ''}`} />
           <span className={`${styles.burger_line} ${mobileOpen ? styles.open : ''}`} />

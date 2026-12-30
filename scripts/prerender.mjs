@@ -1,11 +1,11 @@
 import puppeteer from 'puppeteer'
 import { createServer } from 'http'
-import { readFileSync, writeFileSync } from 'fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { join, extname, dirname } from 'path'
 import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const DIST = join(__dirname, '..', 'dist')
+const DIST = process.env.PORTFOLIO_DIST || join(__dirname, '..', 'dist')
 const PORT = 4173
 const BASE = `http://localhost:${PORT}`
 
@@ -23,7 +23,14 @@ const MIME = {
 
 const server = createServer((req, res) => {
   const url = new URL(req.url, BASE)
-  let filePath = join(DIST, url.pathname === '/' ? 'index.html' : url.pathname)
+  const pathname = decodeURIComponent(url.pathname)
+  let filePath
+  if (pathname === '/en' || pathname === '/en/') {
+    filePath = join(DIST, 'en', 'index.html')
+  } else {
+    filePath = join(DIST, pathname === '/' ? 'index.html' : pathname)
+    if (pathname.endsWith('/')) filePath = join(filePath, 'index.html')
+  }
   try {
     const content = readFileSync(filePath)
     const ext = extname(filePath)
@@ -45,16 +52,24 @@ const browser = await puppeteer.launch({
 })
 const page = await browser.newPage()
 
-await page.goto(BASE, { waitUntil: 'networkidle0' })
-await page.waitForSelector('#hero h1')
-await page.waitForSelector('#about')
-await page.waitForSelector('#projects')
-await page.waitForSelector('#skills')
-await page.waitForSelector('#contact')
+async function prerender(path, outFile) {
+  await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle0' })
+  await page.waitForSelector('#hero h1')
+  await page.waitForSelector('#about')
+  await page.waitForSelector('#services')
+  await page.waitForSelector('#projects')
+  await page.waitForSelector('#skills')
+  await page.waitForSelector('#faq')
+  await page.waitForSelector('#brief')
+  await page.waitForSelector('#contact')
+  const html = await page.content()
+  mkdirSync(dirname(outFile), { recursive: true })
+  writeFileSync(outFile, html)
+  console.log(`[prerender] ${path} -> ${outFile}`)
+}
 
-const ruHtml = await page.content()
-writeFileSync(join(DIST, 'index.html'), ruHtml)
-console.log('[prerender] index.html saved')
+await prerender('/', join(DIST, 'index.html'))
+await prerender('/en/', join(DIST, 'en', 'index.html'))
 
 await browser.close()
 server.close()

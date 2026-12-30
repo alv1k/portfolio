@@ -2,41 +2,139 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0a0a0f" />
 
-    <meta name="description" content="Алена Алексеева — Vue/React/React Native Developer. Портфолио: веб-приложения, API, Telegram-боты. 3+ года опыта." />
-    <title>Алена Алексеева — Vue/React/React Native Developer</title>
-
-    <meta property="og:title" content="Алена Алексеева — Vue/React/React Native Developer" />
-    <meta property="og:description" content="Портфолио разработчика: Vue 3, React, React Native, TypeScript, Python. Проекты, навыки, контакты." />
-    <meta property="og:image" content="https://portfolio.tiinservice.online/og-image.jpg" />
-    <meta property="og:url" content="https://portfolio.tiinservice.online/" />
-    <meta property="og:type" content="website" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Алена Алексеева — Vue/React/React Native Developer" />
-    <meta name="twitter:description" content="Портфолио разработчика с 3+ годами опыта" />
+    <title>Разработка Telegram-ботов и веб-сервисов | Алена Алексеева</title>
+    <meta name="description" content="Алена Алексеева — Product Developer. Разрабатываю Telegram-ботов, веб-сервисы, API и AI-автоматизацию под ключ. 5+ проектов, оценка задачи за день." />
 
     <link rel="canonical" href="https://portfolio.tiinservice.online/" />
+    <link rel="alternate" hreflang="ru" href="https://portfolio.tiinservice.online/" />
+    <link rel="alternate" hreflang="en" href="https://portfolio.tiinservice.online/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://portfolio.tiinservice.online/" />
     <meta name="robots" content="index, follow" />
 
-    <link rel="alternate" hreflang="ru" href="https://portfolio.tiinservice.online/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://portfolio.tiinservice.online/" />
+    <meta property="og:title" content="Разработка Telegram-ботов и веб-сервисов | Алена Алексеева" />
+    <meta property="og:description" content="Product Developer: Telegram-боты, веб-сервисы, API и AI-автоматизация под ключ. 5+ проектов, оценка задачи в течение дня." />
+    <meta property="og:image" content="https://portfolio.tiinservice.online/og-image.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Разработка Telegram-ботов и веб-сервисов | Алена Алексеева" />
+    <meta name="twitter:description" content="Product Developer: Telegram-боты, веб-сервисы, API и AI-автоматизация под ключ." />
+    <meta name="twitter:image" content="https://portfolio.tiinservice.online/og-image.jpg" />
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Алена Алексеева",
-      "jobTitle": "Vue/React/React Native Developer",
-      "url": "https://portfolio.tiinservice.online/",
-      "knowsAbout": ["Vue.js", "React", "React Native", "TypeScript", "Python", "FastAPI", "Node.js", "PostgreSQL", "Docker"],
-      "worksOn": ["Finance API", "Yakutskenergo Bot", "Toplivo Yakutsk", "Hermes AI Assistant"]
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://portfolio.tiinservice.online/#website",
+          "url": "https://portfolio.tiinservice.online/",
+          "name": "Алена Алексеева — Product Developer",
+          "inLanguage": ["ru", "en"]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://portfolio.tiinservice.online/#person",
+          "name": "Алена Алексеева",
+          "jobTitle": "Product Developer",
+          "url": "https://portfolio.tiinservice.online/",
+          "image": "https://portfolio.tiinservice.online/og-image.jpg",
+          "sameAs": [
+            "https://github.com/alv1k",
+            "https://t.me/al_v1k"
+          ],
+          "knowsAbout": [
+            "Python", "FastAPI", "Node.js", "Express", "PostgreSQL", "MySQL", "SQLite",
+            "Telegram Bot API", "React", "React Native", "Docker", "Nginx", "Linux",
+            "AI-интеграции", "Парсинг данных", "REST API"
+          ],
+          "makesOffer": [
+            {
+              "@type": "Offer",
+              "priceCurrency": "RUB",
+              "price": "10000",
+              "itemOffered": { "@type": "Service", "name": "Разработка Telegram-ботов" }
+            },
+            {
+              "@type": "Offer",
+              "priceCurrency": "RUB",
+              "price": "70000",
+              "itemOffered": { "@type": "Service", "name": "Разработка веб-сервисов и API" }
+            },
+            {
+              "@type": "Offer",
+              "priceCurrency": "RUB",
+              "price": "100000",
+              "itemOffered": { "@type": "Service", "name": "AI-ассистенты и автоматизация" }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Доработка и поддержка проектов" }
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://portfolio.tiinservice.online/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Сколько стоит разработка?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Ориентир — в блоке «Услуги и цены». Точная стоимость зависит от сценариев и интеграций; оценю в течение дня после короткого брифа." }
+            },
+            {
+              "@type": "Question",
+              "name": "Сколько времени занимает проект?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Простого бота можно запустить за несколько дней, веб-сервисы и AI-решения требуют больше времени. Сроки фиксируем в плане до старта." }
+            },
+            {
+              "@type": "Question",
+              "name": "Как проходит оплата?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Поэтапно: старт, промежуточный результат и сдача. Условия и объём работ фиксируем заранее." }
+            },
+            {
+              "@type": "Question",
+              "name": "Что нужно для старта?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Опишите задачу в Telegram или на почту: что за проект, для кого и какие функции важны. Дальше задам уточняющие вопросы и пришлю оценку." }
+            },
+            {
+              "@type": "Question",
+              "name": "Работаете с существующими проектами?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Да: проведу аудит, исправлю ошибки, доработаю функциональность или возьму проект на поддержку." }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли подписать NDA?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Да, при необходимости подписываем NDA до обсуждения деталей." }
+            },
+            {
+              "@type": "Question",
+              "name": "Кто оплачивает хостинг и домен?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Обычно хостинг и домен оплачивает заказчик. Помогу выбрать подходящий сервер и настроить запуск." }
+            },
+            {
+              "@type": "Question",
+              "name": "Кому принадлежат исходники и права?",
+              "acceptedAnswer": { "@type": "Answer", "text": "После полной оплаты вы получаете исходный код, доступы и инструкции по запуску. Проект остаётся у вас." }
+            },
+            {
+              "@type": "Question",
+              "name": "Сколько правок входит в работу?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Объём правок согласуем на этапе оценки. В рамках согласованных этапов правки включены; крупные изменения оцениваются отдельно." }
+            }
+          ]
+        }
+      ]
     }
     </script>
-
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   </head>
   <body>
     <div id="root"></div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from './Projects.module.css'
 import { projects } from '../data/projects'
+import { telegramUrl } from '../contactLinks'
 
 function MockupDevice({ type, children }) {
   if (type === 'phone') {
@@ -19,7 +20,7 @@ function MockupDevice({ type, children }) {
   )
 }
 
-function ProjectCard({ project, t, lang }) {
+function ProjectCard({ project, t, lang, onOpenVideo }) {
   const ref = useRef(null)
   const content = project[lang] || project.ru
   const mockupType = project.screenshotType || 'laptop'
@@ -38,12 +39,40 @@ function ProjectCard({ project, t, lang }) {
     <div ref={ref} className={`fade-in ${styles.card}`}>
       <div className={styles.card_visual}>
         <MockupDevice type={mockupType}>
-          {hasScreenshot ? (
-            <img
-              src={project.screenshot}
-              alt={content.title}
-              className={styles.screenshot_img}
-            />
+          {project.video ? (
+            <button
+              type="button"
+              className={styles.video_thumb}
+              onClick={() => onOpenVideo(project)}
+              aria-label={`${content.title} video demo`}
+            >
+              <video
+                src={project.video.loop}
+                poster={project.video.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className={styles.screenshot_img}
+              />
+            </button>
+          ) : hasScreenshot ? (
+            <a
+              href={project.screenshot}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.screenshot_link}
+              aria-label={`${content.title} screenshot`}
+            >
+              <img
+                src={project.screenshot}
+                alt={content.title}
+                loading="lazy"
+                decoding="async"
+                className={styles.screenshot_img}
+              />
+            </a>
           ) : (
             <div className={styles.mockup_content} style={{ '--mockup-color': project.color }}>
               <div className={styles.mockup_header}>
@@ -81,6 +110,13 @@ function ProjectCard({ project, t, lang }) {
           </div>
         </div>
         <p className={styles.project_desc}>{content.description}</p>
+
+        {content.result && (
+          <div className={styles.result}>
+            <h4 className={styles.result_title}>{t.projects.result_title}</h4>
+            <p className={styles.result_text}>{content.result}</p>
+          </div>
+        )}
 
         <div className={styles.features}>
           <h4 className={styles.features_title}>{t.projects.features_title}</h4>
@@ -124,6 +160,14 @@ function ProjectCard({ project, t, lang }) {
               {t.projects.apk_btn} &darr;
             </a>
           )}
+          <a
+            href={telegramUrl(t.projects.discuss_prefill.replace('{project}', content.title))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.discuss_btn}
+          >
+            {t.projects.discuss_btn} &rarr;
+          </a>
         </div>
       </div>
     </div>
@@ -132,8 +176,20 @@ function ProjectCard({ project, t, lang }) {
 
 export default function Projects({ t, lang }) {
   const [filter, setFilter] = useState('all')
+  const [activeVideo, setActiveVideo] = useState(null)
   const filters = ['all', 'mobile', 'web', 'bot']
   const visible = filter === 'all' ? projects : projects.filter(p => p.type === filter)
+
+  useEffect(() => {
+    if (!activeVideo) return
+    const onKey = (e) => { if (e.key === 'Escape') setActiveVideo(null) }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [activeVideo])
 
   return (
     <section id="projects" className="section">
@@ -151,9 +207,43 @@ export default function Projects({ t, lang }) {
       </div>
       <div className={styles.cards_grid}>
         {visible.map(project => (
-          <ProjectCard key={project.id} project={project} t={t} lang={lang} />
+          <ProjectCard
+            key={project.id}
+            project={project}
+            t={t}
+            lang={lang}
+            onOpenVideo={setActiveVideo}
+          />
         ))}
       </div>
+      {activeVideo && (
+        <div
+          className={styles.video_modal}
+          onClick={() => setActiveVideo(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${(activeVideo[lang] || activeVideo.ru).title} video`}
+        >
+          <div className={styles.video_dialog} onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className={styles.video_close}
+              onClick={() => setActiveVideo(null)}
+              aria-label="Close"
+            >
+              ×
+            </button>
+            <video
+              src={activeVideo.video.full}
+              poster={activeVideo.video.poster}
+              controls
+              autoPlay
+              playsInline
+              className={styles.video_full}
+            />
+          </div>
+        </div>
+      )}
     </section>
   )
 }

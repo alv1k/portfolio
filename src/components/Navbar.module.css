@@ -32,6 +32,7 @@
   color: var(--text-primary);
   font-weight: 700;
   font-size: 1.1rem;
+  text-decoration: none;
   transition: opacity 0.3s;
 }
 
@@ -58,6 +59,7 @@
   font-weight: 500;
   padding: 8px 16px;
   border-radius: 8px;
+  text-decoration: none;
   transition: all 0.3s;
   position: relative;
 }
@@ -91,6 +93,7 @@
   padding: 6px 14px;
   border-radius: 20px;
   border: 1px solid var(--border);
+  text-decoration: none;
   transition: all 0.3s;
   margin-left: 8px;
 }

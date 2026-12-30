@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react'
 import styles from './Contact.module.css'
-
-const EMAIL = 'alekseevaalena442@gmail.com'
-const WHATSAPP_LINK = 'https://wa.me/79142364278'
-const TELEGRAM_LINK = 'https://t.me/al_v1k'
+import { EMAIL, telegramUrl, whatsappUrl } from '../contactLinks'
 
 export default function Contact({ t, lang }) {
   const ref = useRef(null)
@@ -35,7 +32,7 @@ export default function Contact({ t, lang }) {
 
           <div className={styles.links}>
             <a
-              href={TELEGRAM_LINK}
+              href={telegramUrl(t.contact.tg_prefill)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.tg_btn}
@@ -47,7 +44,7 @@ export default function Contact({ t, lang }) {
             </a>
 
             <a
-              href={WHATSAPP_LINK}
+              href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.wa_btn}
@@ -66,6 +63,13 @@ export default function Contact({ t, lang }) {
                 <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
               </svg>
               {t.contact.email_btn}
+            </a>
+          </div>
+
+          <div className={styles.secondary_actions}>
+            <a href="#brief" className={styles.brief_btn}>{t.contact.brief_btn}</a>
+            <a href={lang === 'en' ? '/presentation-en.pdf' : '/presentation.pdf'} target="_blank" rel="noopener noreferrer" className={styles.pdf_btn}>
+              {t.contact.pdf_btn}
             </a>
           </div>
         </div>

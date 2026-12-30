@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "build": "node scripts/make-assets.mjs && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "assets": "node scripts/make-assets.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

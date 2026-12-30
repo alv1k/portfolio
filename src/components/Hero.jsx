@@ -6,7 +6,10 @@ export default function Hero({ t }) {
 
   useEffect(() => {
     const canvas = canvasRef.current
+    if (!canvas) return
     const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let animationId
     let particles = []
 
@@ -47,7 +50,8 @@ export default function Hero({ t }) {
       }
     }
 
-    for (let i = 0; i < 80; i++) {
+    const particleCount = window.innerWidth < 768 ? 25 : 50
+    for (let i = 0; i < particleCount; i++) {
       particles.push(new Particle())
     }
 
@@ -86,25 +90,21 @@ export default function Hero({ t }) {
 
   return (
     <section id="hero" className={styles.hero}>
-      <canvas ref={canvasRef} className={styles.canvas} />
+      <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
       <div className={styles.content}>
+        <span className={styles.available}>{t.hero.available}</span>
         <p className={styles.greeting}>{t.hero.greeting}</p>
-        <h1 className={styles.name}>{t.hero.name}</h1>
+        <h1 className={styles.name}>{t.hero.h1}</h1>
         <p className={styles.role}>{t.hero.role}</p>
+        <p className={styles.tagline}>{t.hero.tagline}</p>
         <p className={styles.experience}>{t.hero.experience}</p>
         <div className={styles.buttons}>
-          <button
-            className={styles.btn_primary}
-            onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-          >
+          <a href="#projects" className={styles.btn_primary}>
             {t.hero.cta_projects}
-          </button>
-          <button
-            className={styles.btn_secondary}
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-          >
+          </a>
+          <a href="#brief" className={styles.btn_secondary}>
             {t.hero.cta_contact}
-          </button>
+          </a>
         </div>
       </div>
       <div className={styles.scroll_hint}>
