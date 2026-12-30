@@ -7,8 +7,12 @@ function MockupDevice({ type, children }) {
   if (type === 'phone') {
     return (
       <div className={styles.mockup_phone}>
-        <div className={styles.phone_screen}>{children}</div>
-        <div className={styles.phone_notch} />
+        <div className={styles.phone_screen}>
+          <div className={styles.phone_statusbar} aria-hidden="true">
+            <span className={styles.phone_camera} />
+          </div>
+          <div className={styles.phone_content}>{children}</div>
+        </div>
       </div>
     )
   }

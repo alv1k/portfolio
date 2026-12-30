@@ -90,6 +90,11 @@ export const projects = [
     type: 'bot',
     screenshotType: 'phone',
     screenshot: '/screenshots/toplivo/toplivo-ykt-mobile.webp',
+    video: {
+      loop: '/screenshots/toplivo/toplivo-loop.mp4',
+      full: '/screenshots/toplivo/toplivo-demo.mp4',
+      poster: '/screenshots/toplivo/toplivo-poster.webp',
+    },
     color: '#10b981',
     demo: 'https://t.me/toplivo_ykt_bot',
     stack: ['Python', 'Telegram Bot API', 'BeautifulSoup', 'Leaflet', 'SQLite'],
