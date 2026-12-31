@@ -21,7 +21,7 @@ export const projects = [
     ru: {
       title: 'Duda (LifePantry)',
       subtitle: 'Семейный органайзер для Android',
-      priceLabel: null,
+      priceLabel: 'Похожий функционал — от 20 000 ₽',
       description: 'Мобильное приложение для совместного ведения домашнего хозяйства: кладовая, список покупок, задачи и рецепты для всей семьи в одном месте. Backend на FastAPI, AI-шеф подбирает рецепты по остаткам продуктов.',
       features: [
         'Кладовая с контролем остатков и порогами',
@@ -36,7 +36,7 @@ export const projects = [
     en: {
       title: 'Duda (LifePantry)',
       subtitle: 'Family organizer for Android',
-      priceLabel: null,
+      priceLabel: 'Similar functionality — from $250',
       description: 'Mobile app for shared household management: pantry, shopping list, tasks and recipes for the whole family in one place. FastAPI backend, AI chef suggests recipes based on available ingredients.',
       features: [
         'Pantry with stock levels and thresholds',
@@ -69,7 +69,7 @@ export const projects = [
     ru: {
       title: 'Finance API',
       subtitle: 'Персональный финансовый трекер',
-      priceLabel: 'Похожий функционал — от 150 000 ₽ / присоединение к проекту — от 999 ₽/мес.',
+      priceLabel: 'Похожий функционал — от 10 000 ₽',
       description: 'REST API для управления личными финансами с поддержкой multi-instance. JWT-аутентификация, парсинг чеков через Gemini AI.',
       features: [
         'JWT аутентификация + bcrypt',
@@ -84,7 +84,7 @@ export const projects = [
     en: {
       title: 'Finance API',
       subtitle: 'Personal finance tracker',
-      priceLabel: 'Similar functionality — from $1,800',
+      priceLabel: 'Similar functionality — from $120',
       description: 'REST API for personal finance management with multi-instance support. JWT authentication, receipt parsing via Gemini AI.',
       features: [
         'JWT authentication + bcrypt',
@@ -117,7 +117,7 @@ export const projects = [
     ru: {
       title: 'Toplivo Yakutsk',
       subtitle: 'Карта цен на топливо в Якутии',
-      priceLabel: 'Похожий функционал — от 70 000 ₽',
+      priceLabel: 'Похожий функционал — от 3 000 ₽',
       description: 'Telegram-бот с интерактивной картой для отслеживания цен и наличия топлива на АЗС Якутии. 5 парсеров, Telegram WebApp, краудсорсинг отметок.',
       features: [
         'Интерактивная карта АЗС на Leaflet',
@@ -132,7 +132,7 @@ export const projects = [
     en: {
       title: 'Toplivo Yakutsk',
       subtitle: 'Fuel price map for Yakutia',
-      priceLabel: 'Similar functionality — from $2,400',
+      priceLabel: 'Similar functionality — from $40',
       description: 'Telegram bot with interactive map for tracking fuel prices and availability at Yakutia gas stations. 5 parsers, Telegram WebApp, crowdsourced marks.',
       features: [
         'Interactive Leaflet gas station map',
@@ -165,7 +165,7 @@ export const projects = [
     ru: {
       title: 'Якутскэнерго Бот',
       subtitle: 'Уведомления об отключениях электричества',
-      priceLabel: 'Похожий функционал — от 10 000 ₽',
+      priceLabel: 'Похожий функционал — от 3 000 ₽',
       description: 'Telegram-бот для жителей Якутска. Парсит расписание плановых отключений с сайта Якутскэнерго и уведомляет пользователей по адресу. Админ-дашборд на Streamlit.',
       features: [
         'Автоматический парсинг расписания отключений',
@@ -180,7 +180,7 @@ export const projects = [
     en: {
       title: 'Yakutskenergo Bot',
       subtitle: 'Power outage notifications',
-      priceLabel: 'Similar functionality — from $600',
+      priceLabel: 'Similar functionality — from $40',
       description: 'Telegram bot for Yakutsk residents. Scrapes planned power outage schedules from Yakutskenergo website and notifies users by address. Streamlit admin dashboard.',
       features: [
         'Automatic outage schedule parsing',
@@ -212,7 +212,7 @@ export const projects = [
     ru: {
       title: 'Hermes AI Assistant',
       subtitle: 'Персональный AI-ассистент',
-      priceLabel: 'Похожий функционал — от 100 000 ₽',
+      priceLabel: 'Похожий функционал — от 10 000 ₽',
       description: 'Персональный AI-агент на базе Nous Research Hermes. Две модели (DeepSeek V4 Flash + Gemini 3.5 Flash), система самообучающихся навыков, долговременная память, выполнение кода, интеграция с 20+ платформами.',
       features: [
         'Две AI-модели: DeepSeek V4 Flash и Gemini 3.5 Flash',
@@ -227,7 +227,7 @@ export const projects = [
     en: {
       title: 'Hermes AI Assistant',
       subtitle: 'Personal AI assistant',
-      priceLabel: 'Similar functionality — from $6,000',
+      priceLabel: 'Similar functionality — from $120',
       description: 'Personal AI agent powered by Nous Research Hermes. Dual models (DeepSeek V4 Flash + Gemini 3.5 Flash), self-improving skills system, long-term memory, code execution, integration with 20+ platforms.',
       features: [
         'Two AI models: DeepSeek V4 Flash and Gemini 3.5 Flash',

@@ -53,7 +53,7 @@ function ogHtml(t, lang) {
     </div>
     <div class="foot">
       <span>${isRu ? 'portfolio.tiinservice.online' : 'portfolio.tiinservice.online/en/'}</span>
-      <span>${isRu ? 'от 10 000 ₽ · оценка за день' : 'from $600 · estimate in a day'}</span>
+      <span>${isRu ? 'от 3 000 ₽ · оценка за день' : 'from $40 · estimate in a day'}</span>
     </div>
   </div>
 </body></html>`

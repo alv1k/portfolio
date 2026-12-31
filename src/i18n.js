@@ -35,19 +35,19 @@ export const translations = {
       items: [
         {
           title: 'Telegram-боты',
-          price: 'от 10 000 ₽',
+          price: 'от 3 000 ₽',
           desc: 'Боты для заказов, уведомлений, оплат и поддержки клиентов.',
           includes: ['Сценарии и меню', 'Оплаты и уведомления', 'Интеграции с API и CRM'],
         },
         {
           title: 'Веб-сервисы и API',
-          price: 'от 70 000 ₽',
+          price: 'от 10 000 ₽',
           desc: 'Backend на Python/FastAPI или Node.js, базы данных, личные кабинеты.',
           includes: ['REST API и авторизация', 'Базы данных', 'Docker и деплой'],
         },
         {
           title: 'AI-ассистенты и автоматизация',
-          price: 'от 100 000 ₽',
+          price: 'от 10 000 ₽',
           desc: 'AI-агенты, распознавание чеков и документов, умный поиск и автоматизация рутины.',
           includes: ['LLM-интеграции', 'Парсинг и обработка данных', 'Сценарии под задачу'],
         },
@@ -218,19 +218,19 @@ export const translations = {
       items: [
         {
           title: 'Telegram bots',
-          price: 'from $600',
+          price: 'from $40',
           desc: 'Bots for orders, notifications, payments and customer support.',
           includes: ['Scenarios and menus', 'Payments and notifications', 'API and CRM integrations'],
         },
         {
           title: 'Web services & APIs',
-          price: 'from $2,400',
+          price: 'from $120',
           desc: 'Backend on Python/FastAPI or Node.js, databases, user dashboards.',
           includes: ['REST API and auth', 'Databases', 'Docker and deployment'],
         },
         {
           title: 'AI assistants & automation',
-          price: 'from $6,000',
+          price: 'from $120',
           desc: 'AI agents, receipt and document recognition, smart search and workflow automation.',
           includes: ['LLM integrations', 'Scraping and data processing', 'Custom scenarios'],
         },
