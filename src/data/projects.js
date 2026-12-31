@@ -52,13 +52,17 @@ export const projects = [
   {
     id: 'finance',
     type: 'web',
-    screenshotType: 'laptop',
-    screenshot: '/screenshots/finance/finance1.webp',
+    screenshotType: 'phone',
+    screenshot: '/screenshots/finance/finance-poster.webp',
     screenshots: [
-      '/screenshots/finance/finance1.webp',
-      '/screenshots/finance/finance2.webp',
-      '/screenshots/finance/finance3.webp',
+      '/screenshots/finance/finance-shot-1.webp',
+      '/screenshots/finance/finance-shot-2.webp',
     ],
+    video: {
+      loop: '/screenshots/finance/finance-loop.mp4',
+      full: '/screenshots/finance/finance-demo.mp4',
+      poster: '/screenshots/finance/finance-poster.webp',
+    },
     color: '#06b6d4',
     demo: 'https://344988.snk.wtf/finance-pwa/',
     stack: ['Node.js', 'Express', 'PostgreSQL', 'Docker', 'Gemini AI', 'JWT'],
