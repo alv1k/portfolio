@@ -197,7 +197,16 @@ export const projects = [
     id: 'hermes',
     type: 'bot',
     screenshotType: 'phone',
-    screenshot: null,
+    screenshot: '/screenshots/hermes/hermes-poster.webp',
+    screenshots: [
+      '/screenshots/hermes/hermes-shot-1.webp',
+      '/screenshots/hermes/hermes-shot-2.webp',
+    ],
+    video: {
+      loop: '/screenshots/hermes/hermes-loop.mp4',
+      full: '/screenshots/hermes/hermes-demo.mp4',
+      poster: '/screenshots/hermes/hermes-poster.webp',
+    },
     color: '#f59e0b',
     stack: ['Python', 'Nous Research', 'DeepSeek', 'Gemini', 'SQLite', 'FastAPI'],
     ru: {
